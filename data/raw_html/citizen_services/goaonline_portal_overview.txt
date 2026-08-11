@@ -1,0 +1,34 @@
+Goa Online Portal (goaonline.gov.in) - Overview of Citizen Services
+
+The Goa Online portal (https://goaonline.gov.in) is the official e-services portal of the
+Government of Goa. Citizens can apply ONLINE for over 247 government services without
+visiting a government office. The portal also provides "Track Status" for submitted
+applications and online certificate verification.
+
+Popular citizen services available on Goa Online:
+- Residence Certificate (apply online; issued via the Revenue Department / Mamlatdar office)
+- Income Certificate
+- Labour and Employment Card
+- Property and land information: Record of Rights, Form I & XIV, Property Register,
+  digitally signed Survey Plans, Divergence Certificate
+- Electricity bill payment and Water bill payment
+- Scheme applications, including: Griha Aadhar Scheme, Deen Dayal Swasthya Seva
+  Yojana (DDSSY) health enrollment, Pashupalan/Calf Registration Scheme, and
+  Kamdhenu Scheme (livestock)
+
+Key departments offering services through the portal: Revenue (REV), Labour & Employment
+(LEM), Public Works Department (PWD), Electricity (ELE), Health Services (DHS),
+Agriculture, and Tourism.
+
+How to use: visit https://goaonline.gov.in, register/log in with your mobile number,
+choose the service, fill the online form, upload the required documents, pay any fee
+online, and track the application status on the portal.
+
+IMPORTANT - Passport applications:
+A passport is a CENTRAL government service, NOT a Goa state service. Passports are not
+issued through goaonline.gov.in. To apply for a passport, use the Passport Seva portal
+of the Ministry of External Affairs at https://www.passportindia.gov.in - register,
+fill the application, pay the fee online, and book an appointment at a Passport Seva
+Kendra. Detailed procedures for state-issued certificates (residence certificate,
+income certificate, caste certificate, birth certificate) are given in the Government
+of Goa Citizen Charter.

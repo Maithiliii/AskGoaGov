@@ -1,0 +1,200 @@
+{
+  "employment_youth": [
+    {
+      "file": "raw_pdfs/employment_youth/cmry_2023_scheme.pdf",
+      "scheme": "Chief Minister's Rojgar Yojana (CMRY) 2023",
+      "issuer": "EDC Ltd / Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2024/08/CMRY-2023-SCHEME.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/employment_youth/goa_youth_rojgar_yojana.pdf",
+      "scheme": "Goa Youth Rojgar Yojana",
+      "issuer": "Dept of Industries, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2016/05/Goa-youth-rojgar-yojana-schemes.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/employment_youth/self_employment_scheme.pdf",
+      "scheme": "Self Employment Scheme",
+      "issuer": "Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2019/07/Self-Employment-Scheme.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/employment_youth/employment_subsidy_scheme_2017.pdf",
+      "scheme": "Employment Subsidy Scheme, 2017",
+      "issuer": "Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2024/08/Employment-Subsidy-Scheme-2017.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/employment_youth/cmfp_advertisement_2026.pdf",
+      "scheme": "Goa Chief Minister's Fellowship Programme (CMFP) 2026-27",
+      "issuer": "Directorate of Planning, Statistics & Evaluation",
+      "url": "https://www.dpse.goa.gov.in/Advertisement-CMFP-2026.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/employment_youth/scheme_employment_freedom_fighters_text.pdf",
+      "scheme": "Scheme for Providing Employment in Government to the Children of Freedom Fighters",
+      "issuer": "Department of Home (General), Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2022/04/Scheme-Employment-in-government.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/employment_youth/msry_gazette_notification_2025.pdf",
+      "scheme": "Mukhyamantri Swayam Rojgar Yojana (MSRY) 2025-26 to 2030-31",
+      "issuer": "Official Gazette, Govt of Goa (Oct 2025)",
+      "url": "https://goaprintingpress.gov.in/downloads/2526/2526-31-SI-OG.pdf",
+      "downloaded": "2026-07-23"
+    }
+  ],
+  "social_welfare": [
+    {
+      "file": "raw_pdfs/social_welfare/wcd_state_schemes.pdf",
+      "scheme": "WCD State Schemes (incl. Griha Aadhar, Laadli Laxmi)",
+      "issuer": "Directorate of Women & Child Development, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2021/01/WCD-State-Schemes.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/social_welfare/laadli_laxmi_griha_aadhar_amendment_2020.pdf",
+      "scheme": "Laadli Laxmi & Griha Aadhar Amendment Notification (2020)",
+      "issuer": "Official Gazette, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2021/01/Laadli-Laxmi-Scheme-Griha-Aadhar-Schme-Amendment-Notification.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/social_welfare/rural_development_pension_schemes.pdf",
+      "scheme": "Rural Development pension schemes (NSAP - old age, widow, disability pensions)",
+      "issuer": "Department of Rural Development, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2021/03/Schemes-Of-Department-Of-Rural-Development.pdf",
+      "downloaded": "2026-07-23"
+    }
+  ],
+  "citizen_services": [
+    {
+      "file": "raw_pdfs/citizen_services/citizen_charter_2022.pdf",
+      "scheme": "Government of Goa Citizen Charter 2022 (certificates & procedures)",
+      "issuer": "Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2022/10/Citizen-Charter-CS.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_html/citizen_services/goaonline_portal_overview.txt",
+      "scheme": "Goa Online Portal - e-services overview (goaonline.gov.in)",
+      "issuer": "Goa Online / Govt of Goa",
+      "url": "https://goaonline.gov.in/",
+      "downloaded": "2026-07-23"
+    }
+  ],
+  "agriculture": [
+    {
+      "file": "raw_pdfs/agriculture/farmer_handbook_schemes_2022.pdf",
+      "scheme": "Farmer Friendly Handbook - Agriculture Schemes & Programmes",
+      "issuer": "Directorate of Agriculture, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2022/11/Citizen-Charter-agriculture.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/agriculture/krishi_card_required_documents.pdf",
+      "scheme": "Krishi Card - Required Documents",
+      "issuer": "Directorate of Agriculture, Govt of Goa",
+      "url": "https://www.agri.goa.gov.in/Upload/Required%20Documents%20for%20Krishi%20Card.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/agriculture/list_of_schemes_agriculture.pdf",
+      "scheme": "List of Schemes - Agriculture Department",
+      "issuer": "Directorate of Agriculture, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2019/12/List-of-Schemes-Agriculture-Department.pdf",
+      "downloaded": "2026-07-23"
+    }
+  ],
+  "health": [
+    {
+      "file": "raw_pdfs/health/ddssy_scheme.pdf",
+      "scheme": "Deen Dayal Swasthya Seva Yojana (DDSSY) - health insurance",
+      "issuer": "Directorate of Health Services, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2020/09/Deen-Dayal-Swasthya-Seva-Yojana.pdf",
+      "downloaded": "2026-07-23"
+    }
+  ],
+  "education": [
+    {
+      "file": "raw_pdfs/education/bursary_scheme_higher_education.pdf",
+      "scheme": "Bursary Scheme - Higher Education financial assistance",
+      "issuer": "Directorate of Higher Education, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2020/12/Bursary-Scheme.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/education/merit_scholarship_2025.pdf",
+      "scheme": "Merit Scholarship Scheme",
+      "issuer": "Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2024/10/Merit-Scholarship.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/education/mpgss_scheme_notification_2025_26.pdf",
+      "scheme": "Manohar Parrikar Goa Scholars Scheme 2025-26 (PG/PhD scholarships)",
+      "issuer": "Directorate of Higher Education, Govt of Goa",
+      "url": "https://www.dhe.goa.gov.in/resource/getSchemesDetail/206/",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/education/mpgss_instructions_2025_26.pdf",
+      "scheme": "Manohar Parrikar Goa Scholars Scheme - Instructions to Applicants (apply via SUGAM portal sugam.gshec.edu.in)",
+      "issuer": "Directorate of Higher Education, Govt of Goa",
+      "url": "https://www.dhe.goa.gov.in/resource/getSchemesDetail/206/",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/education/mpgss_advertisement_2025_26.pdf",
+      "scheme": "Manohar Parrikar Goa Scholars Scheme - Advertisement 2025-26",
+      "issuer": "Directorate of Higher Education, Govt of Goa",
+      "url": "https://www.dhe.goa.gov.in/resource/getSchemesDetail/206/",
+      "downloaded": "2026-07-23"
+    }
+  ],
+  "fisheries": [
+    {
+      "file": "raw_pdfs/fisheries/state_schemes_swayampurna.pdf",
+      "scheme": "Fisheries State Schemes - Swayampurna Goa",
+      "issuer": "Directorate of Fisheries, Govt of Goa",
+      "url": "https://fisheries.goa.gov.in/wp-content/uploads/2020/11/State-Schemes-Swayampurna.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/fisheries/citizen_charter_fisheries.pdf",
+      "scheme": "Citizen's Charter - Directorate of Fisheries",
+      "issuer": "Directorate of Fisheries, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2020/10/Citizen-Charter-Directorate-Of-Fisheries.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/fisheries/aquaculture_financial_assistance.pdf",
+      "scheme": "Financial Assistance for Aquaculture (crab farming, brackish water farms)",
+      "issuer": "Directorate of Fisheries, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2020/10/Schemes-Financial-Assistance-For-Aqua-Culture.pdf",
+      "downloaded": "2026-07-23"
+    }
+  ],
+  "tribal_welfare": [
+    {
+      "file": "raw_pdfs/tribal_welfare/welfare_schemes_sc_st.pdf",
+      "scheme": "Welfare Schemes for SC/ST Community",
+      "issuer": "Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2022/06/Welfare-Schemes-For-SC-ST-Community.pdf",
+      "downloaded": "2026-07-23"
+    },
+    {
+      "file": "raw_pdfs/tribal_welfare/tribal_information_booklet_2022_23.pdf",
+      "scheme": "Information Booklet for Scheduled Tribes Communities 2022-23",
+      "issuer": "Department of Tribal Welfare, Govt of Goa",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2022/11/Information-Booklet-2022-23-TRIBALWELFARE.pdf",
+      "downloaded": "2026-07-23"
+    }
+  ]
+}

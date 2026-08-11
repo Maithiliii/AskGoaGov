@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Local IDE / assistant state (personal - not for the repo)
+.claude/
+.vscode/
+.idea/
+
+# Streamlit secrets - NEVER commit real API keys.
+# Put secrets in Streamlit Cloud's dashboard, or a local (ignored) copy.
+.streamlit/secrets.toml
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Model / HF caches if they ever land here
+.cache/
