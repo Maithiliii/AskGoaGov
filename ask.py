@@ -1,111 +1,180 @@
-"""Ask a question about Goa govt schemes — retrieval + grounded generation.
+"""Retrieval + grounded answer generation for AskGoaGov.
 
-Generation uses any OpenAI-compatible endpoint, so the same code works with:
-  - Ollama (default):  base_url=http://localhost:11434/v1, model=qwen2.5:3b
-  - Groq free tier:    base_url=https://api.groq.com/openai/v1, model=llama-3.3-70b-versatile
-  - Anthropic (via LiteLLM/proxy) or anything else OpenAI-compatible
+Works with any OpenAI-compatible endpoint (Ollama locally, Groq when deployed,
+or a LiteLLM proxy). Set LLM_BASE_URL / LLM_MODEL / LLM_API_KEY to switch.
 
-Configure with env vars: LLM_BASE_URL, LLM_MODEL, LLM_API_KEY
-
-Usage:  python ask.py "I'm 24, unemployed, graduated last year - which schemes can I apply for?"
-        python ask.py            (interactive loop)
+    python ask.py "which schemes can a 24 year old unemployed graduate apply for?"
+    python ask.py        # interactive
 """
 
 import os
+import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import chromadb
 from openai import OpenAI
-from sentence_transformers import SentenceTransformer
 
 DATA_DIR = Path(__file__).parent / "data"
 CHROMA_DIR = DATA_DIR / "chroma"
+COLLECTION = "goa_schemes"
+
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
-# bge models retrieve better when the *query* (not the documents) gets this prefix
+# bge wants this instruction on queries only, not on the indexed passages
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 TOP_K = 5
 
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1")
 LLM_MODEL = os.environ.get("LLM_MODEL", "qwen2.5:3b")
-LLM_API_KEY = os.environ.get("LLM_API_KEY", "ollama")  # Ollama ignores the key
+LLM_API_KEY = os.environ.get("LLM_API_KEY", "ollama")
+MAX_ANSWER_TOKENS = 700
 
-SYSTEM_PROMPT = """You are AskGoaGov, a helpful assistant for Goa government schemes.
-Answer the citizen's question using ONLY the provided context chunks.
-Rules:
-- If the context does not contain the answer, say you don't have that information \
-and suggest which department they might contact. Never invent rules, amounts, or dates.
-- When you state a fact, mention which scheme it comes from by using the exact \
-scheme name shown in that context block's header.
-- Be concise and practical: eligibility first, then benefit, then how to apply.
-- Do NOT write your own "Sources" list at the end - sources are shown to the \
-user separately."""
+HISTORY_TURNS = 4          # past messages sent along with a new question
+HISTORY_CHARS = 1200       # per message, old answers don't need to be resent in full
+
+SYSTEM_PROMPT = """You are AskGoaGov, an assistant for Goa government schemes.
+Answer the citizen's question using ONLY the context chunks provided.
+- If the context doesn't contain the answer, say so and suggest which department \
+to contact. Never make up rules, amounts or dates.
+- When stating a fact, name the scheme it comes from (use the scheme name from \
+that context block's header).
+- Keep it short and practical: eligibility, then benefit, then how to apply.
+- Don't add a "Sources" section, sources are shown separately."""
+
+CONDENSE_PROMPT = (
+    "Rewrite the user's latest question as one short standalone question that "
+    "can be used to search documents. Resolve words like 'it' or 'that scheme' "
+    "using the conversation. If it is already standalone, return it unchanged. "
+    "Return only the question."
+)
+
+# words that usually mean the question depends on earlier turns
+_FOLLOW_UP = re.compile(
+    r"\b(it|its|this|that|these|those|they|them|their|there|he|she|his|her|"
+    r"above|same|previous|former|latter|else|more)\b|^(and|also|but|what about|how about)\b",
+    re.IGNORECASE,
+)
 
 
-def retrieve(question: str, model: SentenceTransformer, collection) -> list[dict]:
-    query_emb = model.encode([QUERY_PREFIX + question])
-    res = collection.query(query_embeddings=query_emb.tolist(), n_results=TOP_K)
-    hits = []
-    for doc, meta in zip(res["documents"][0], res["metadatas"][0]):
-        hits.append({"text": doc, **meta})
-    return hits
+@lru_cache(maxsize=1)
+def get_embedder():
+    # imported here so the CLI/UI can start (and fail fast on config) before torch loads
+    from sentence_transformers import SentenceTransformer
+
+    model = SentenceTransformer(EMBED_MODEL)
+    model.encode(QUERY_PREFIX + "warmup")  # first call is slow, do it upfront
+    return model
+
+
+@lru_cache(maxsize=1)
+def get_collection():
+    return chromadb.PersistentClient(path=str(CHROMA_DIR)).get_collection(COLLECTION)
+
+
+@lru_cache(maxsize=1)
+def get_llm():
+    return OpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY)
+
+
+@lru_cache(maxsize=512)
+def embed_query(question: str) -> tuple[float, ...]:
+    vec = get_embedder().encode(QUERY_PREFIX + question.strip().lower())
+    return tuple(vec.tolist())
+
+
+def retrieve(question: str, k: int = TOP_K) -> list[dict]:
+    res = get_collection().query(
+        query_embeddings=[list(embed_query(question))],
+        n_results=k,
+        include=["documents", "metadatas"],
+    )
+    return [{"text": doc, **meta} for doc, meta in zip(res["documents"][0], res["metadatas"][0])]
 
 
 def build_prompt(question: str, hits: list[dict]) -> str:
-    context_blocks = []
-    for i, h in enumerate(hits, 1):
-        context_blocks.append(
-            f"--- Context {i} | Scheme: {h['scheme']} | Source: {h['url']} ---\n{h['text']}"
-        )
-    return (
-        "Context documents:\n\n"
-        + "\n\n".join(context_blocks)
-        + f"\n\nCitizen's question: {question}"
-    )
+    blocks = [
+        f"--- Context {i} | Scheme: {h['scheme']} | Source: {h['url']} ---\n{h['text']}"
+        for i, h in enumerate(hits, 1)
+    ]
+    return "Context documents:\n\n" + "\n\n".join(blocks) + f"\n\nCitizen's question: {question}"
 
 
-def answer(question: str, embedder, collection, llm) -> str:
-    hits = retrieve(question, embedder, collection)
-    resp = llm.chat.completions.create(
+def needs_condensing(question: str, history: list[dict]) -> bool:
+    """Only spend an LLM call on rewriting when the question looks like a follow-up."""
+    if not history:
+        return False
+    return len(question.split()) < 5 or bool(_FOLLOW_UP.search(question))
+
+
+def condense_question(question: str, history: list[dict]) -> str:
+    if not needs_condensing(question, history):
+        return question
+    convo = "\n".join(f"{m['role']}: {m['content'][:400]}" for m in history[-HISTORY_TURNS:])
+    resp = get_llm().chat.completions.create(
         model=LLM_MODEL,
         messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": build_prompt(question, hits)},
+            {"role": "system", "content": CONDENSE_PROMPT},
+            {"role": "user", "content": f"Conversation:\n{convo}\n\nLatest question: {question}"},
         ],
-        temperature=0.2,
+        temperature=0.0,
+        max_tokens=60,
     )
-    # build the sources list from retrieval metadata - guaranteed accurate,
-    # never trusted to the LLM
-    seen = {}
+    return resp.choices[0].message.content.strip() or question
+
+
+def build_messages(question: str, hits: list[dict], history: list[dict] | None = None) -> list[dict]:
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for m in (history or [])[-HISTORY_TURNS:]:
+        messages.append({"role": m["role"], "content": m["content"][:HISTORY_CHARS]})
+    messages.append({"role": "user", "content": build_prompt(question, hits)})
+    return messages
+
+
+def generate(messages: list[dict], stream: bool = False):
+    return get_llm().chat.completions.create(
+        model=LLM_MODEL,
+        messages=messages,
+        temperature=0.2,
+        max_tokens=MAX_ANSWER_TOKENS,
+        stream=stream,
+    )
+
+
+def unique_sources(hits: list[dict]) -> dict[str, str]:
+    """scheme -> url, in retrieval order. Built from metadata so the LLM can't invent citations."""
+    out = {}
     for h in hits:
-        seen.setdefault(h["scheme"], h["url"])
-    sources = "\n".join(f"- {s} — {u}" for s, u in seen.items())
-    return resp.choices[0].message.content + "\n\nSources:\n" + sources
+        out.setdefault(h["scheme"], h["url"])
+    return out
+
+
+def answer(question: str) -> str:
+    hits = retrieve(question)
+    text = generate(build_messages(question, hits)).choices[0].message.content
+    sources = "\n".join(f"- {s}: {u}" for s, u in unique_sources(hits).items())
+    return f"{text}\n\nSources:\n{sources}"
 
 
 def main():
-    print(f"Loading embedding model {EMBED_MODEL} ...")
-    embedder = SentenceTransformer(EMBED_MODEL)
-    client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-    collection = client.get_collection("goa_schemes")
-    llm = OpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY)
-    print(f"Generation: {LLM_MODEL} @ {LLM_BASE_URL}\n")
+    print(f"Loading {EMBED_MODEL} ...")
+    get_embedder()
+    get_collection()
+    print(f"Using {LLM_MODEL} @ {LLM_BASE_URL}\n")
 
     if len(sys.argv) > 1:
-        question = " ".join(sys.argv[1:])
-        print(answer(question, embedder, collection, llm))
+        print(answer(" ".join(sys.argv[1:])))
         return
 
-    print("AskGoaGov - ask about Goa government schemes (Ctrl+C to exit)")
+    print("AskGoaGov - ask about Goa government schemes (Ctrl+C to quit)")
     while True:
         try:
             question = input("\nYou: ").strip()
         except (KeyboardInterrupt, EOFError):
-            print("\nBye!")
+            print()
             break
-        if not question:
-            continue
-        print("\n" + answer(question, embedder, collection, llm))
+        if question:
+            print("\n" + answer(question))
 
 
 if __name__ == "__main__":
